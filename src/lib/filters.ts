@@ -53,6 +53,9 @@ export function filterRows(p: Filters, geos: Geo[], origins: string[]): { label:
   ];
 }
 
+/** What the bar above the deck says about the partner's filters. */
+export const partnerNote = (same: boolean, partnerName: string) => (same ? `Same filters as ${partnerName}` : `Your filters don't match ${partnerName}'s`);
+
 export const sameFilters = (a: Filters, b: Filters, geos: Geo[], origins: string[]) => {
   const rows = filterRows(b, geos, origins);
   return filterRows(a, geos, origins).every((r, i) => r.value === rows[i].value);

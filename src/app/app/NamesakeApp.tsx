@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import type { RealtimePostgresChangesPayload } from "@supabase/supabase-js";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { setVoicePref } from "@/lib/speech";
-import { DEFAULT_PREFS, filterSummary, sameFilters } from "@/lib/filters";
+import { DEFAULT_PREFS, filterSummary, partnerNote, sameFilters } from "@/lib/filters";
 import { firstName, type Geo, type NameCard, type Gender, type PairView, type Person, type Popularity, type Prefs, type Rec } from "@/lib/types";
 import { UICtx } from "./Card";
 import MatchMoment from "./MatchMoment";
@@ -435,7 +435,8 @@ export default function NamesakeApp({
   const unrated = matches.filter((n) => !ratings[n.id]?.me).length;
   const finals = finalNames(matches, ratings, prefs.final_min).length;
   // null: nothing to show. Empty: on its way.
-  const partnerLine = !pair.partner ? null : loadingPair ? "" : !partnerPrefs ? null : sameFilters(prefs, partnerPrefs, geos, origins) ? `Same filters as ${partnerName}` : `${partnerName}: ${filterSummary(partnerPrefs, geos)}`;
+  const matched = !partnerPrefs || sameFilters(prefs, partnerPrefs, geos, origins);
+  const partnerLine = !pair.partner ? null : loadingPair ? "" : !partnerPrefs ? null : partnerNote(matched, partnerName);
   const left = loadingDeck ? "" : `${remaining.toLocaleString()} left`;
 
   const tabs: { id: View; label: string; Icon: typeof DeckIcon; badge?: number; tone?: string }[] = [
@@ -470,6 +471,7 @@ export default function NamesakeApp({
             loading={loadingDeck}
             filters={loadingPair ? "" : filterSummary(prefs, geos)}
             partnerFilters={partnerLine}
+            mismatch={!matched}
             left={left}
             canUndo={history.length > 0}
             onDecide={decide}
