@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { currentUser } from "@/lib/supabase/server";
+import { currentCaller } from "@/lib/supabase/server";
 import { lookupName, type Draft } from "@/lib/lookup";
 import type { NameCard, Popularity } from "@/lib/types";
 
@@ -12,7 +12,7 @@ export interface Lookup {
 
 // What we can find out about a name someone wants to recommend.
 export async function GET(request: NextRequest) {
-  const { sb, user } = await currentUser();
+  const { sb, user } = await currentCaller();
   if (!user) return NextResponse.json({ error: "signed_out" }, { status: 401 });
   const raw = (request.nextUrl.searchParams.get("name") ?? "").normalize("NFC").replace(/\s+/g, " ").trim();
   if (!/^\p{L}[\p{L}\p{M}' ’.-]{0,29}$/u.test(raw)) return NextResponse.json({ error: "bad_name" }, { status: 400 });
