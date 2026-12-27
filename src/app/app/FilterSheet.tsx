@@ -63,14 +63,10 @@ export default function FilterSheet({
           <div className="who">
             <Avatar name={partner.display_name} url={partner.avatar_url} />
             <b>{firstName(partner.display_name)}&apos;s filters</b>
-            {same ? (
+            {same && (
               <span className="same">
                 <CheckIcon size={16} /> Same as yours
               </span>
-            ) : (
-              <button className="textbtn" onClick={() => setD({ ...d, ...pickFilters(partnerPrefs) })}>
-                Use these
-              </button>
             )}
           </div>
           <dl>
@@ -87,7 +83,14 @@ export default function FilterSheet({
               );
             })}
           </dl>
-          {!same && <p className="tip">Bold is where you differ. The closer your filters, the more names you&apos;ll both see.</p>}
+          {!same && (
+            <>
+              <p className="tip">Bold is where you differ. The closer your filters, the more names you&apos;ll both see.</p>
+              <button className="btn ghost block" onClick={() => setD({ ...d, ...pickFilters(partnerPrefs) })}>
+                Match {firstName(partner.display_name)}&apos;s filters
+              </button>
+            </>
+          )}
         </section>
       )}
       <GenderField title="Gender" {...field} />

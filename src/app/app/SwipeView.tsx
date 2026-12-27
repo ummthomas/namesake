@@ -21,6 +21,7 @@ export default function SwipeView({
   loading,
   filters,
   partnerFilters,
+  mismatch,
   left,
   canUndo,
   onDecide,
@@ -34,6 +35,7 @@ export default function SwipeView({
   loading: boolean;
   filters: string; // empty until the member's own are loaded
   partnerFilters: string | null; // null when there's no partner to show, empty while loading
+  mismatch: boolean; // the partner's filters differ from the member's
   left: string;
   canUndo: boolean;
   onDecide: (n: NameCard, yes: boolean) => void;
@@ -148,7 +150,7 @@ export default function SwipeView({
         <SlidersIcon size={18} />
         <span className="what">
           <span>{filters || <Bone w="55%" />}</span>
-          {partnerFilters !== null && <small>{partnerFilters || <Bone w="70%" h={11} />}</small>}
+          {partnerFilters !== null && <small className={partnerFilters && mismatch ? "mismatch" : undefined}>{partnerFilters || <Bone w="70%" h={11} />}</small>}
         </span>
         <span className="left">{left || <Bone w={64} />}</span>
       </button>
