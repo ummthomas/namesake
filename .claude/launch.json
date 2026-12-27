@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 }
+    { "name": "dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 },
+    { "name": "mobile-demo", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "mobile", "run", "demo"], "port": 8090 }
   ]
 }

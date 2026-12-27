@@ -135,3 +135,7 @@ add the production `/auth/callback` URL in Supabase and the production origin in
   liked come up a little sooner, without saying so.
 - All writes that cross users (creating pairs, accepting invites, resets, leaving) go through
   `security definer` functions that check membership.
+
+## iPhone app
+
+An Expo app in `mobile/`, on the same Supabase project. See [mobile/README.md](mobile/README.md).
